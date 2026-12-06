@@ -8,18 +8,19 @@
       slurp
       str/split-lines))
 
-(defn identify-the-three-most-common-ids [container-ids]
+(defn count-by-id-and-sort-by-quantity-desc [container-ids]
   (->> container-ids
        frequencies
-       (sort-by val >)
+       (sort-by val >)))
+
+(defn identify-the-three-most-common-ids [ids+quantities]
+  (->> ids+quantities
        (take 3)
        (keys)))
 
-(defn identify-the-three-least-common-ids [container-ids]
-  (->> container-ids
-       frequencies
-       (sort-by val <)
-       (take 3)
+(defn identify-the-three-least-common-ids [ids+quantities]
+  (->> ids+quantities
+       (take-last 3)
        (keys)))
 
 (defn multiply-keys-just-because [three-most-common-ids]
@@ -27,9 +28,12 @@
 
 (defn -main []
   (let [container-ids (get-container-ids)
-        three-most-common-ids (identify-the-three-most-common-ids container-ids)
-        three-least-common-ids (identify-the-three-least-common-ids container-ids)
+        ids+quantities (count-by-id-and-sort-by-quantity-desc container-ids)
+        three-most-common-ids (identify-the-three-most-common-ids ids+quantities)
+        three-least-common-ids (identify-the-three-least-common-ids ids+quantities)
         part-one-answer (multiply-keys-just-because three-most-common-ids)
         part-two-answer (multiply-keys-just-because three-least-common-ids)]
     (println "Part One Answer:" part-one-answer)
     (println "Part Two Answer:" part-two-answer)))
+
+(-main)
